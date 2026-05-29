@@ -103,6 +103,14 @@ func SetPrimary() {
 mysql.MysqlDb(true) 使用从数据库
 mysql.MysqlDb() 使用主数据库
 */
+// SetTestDB allows injecting a *gorm.DB for testing purposes.
+func SetTestDB(db *gorm.DB) {
+	_connect = &connect{
+		primaryDB: db,
+		currentDB: db,
+	}
+}
+
 // MysqlDb 获取当前使用的数据库连接
 func MysqlDb(param ...bool) *gorm.DB {
 	if _connect == nil {
